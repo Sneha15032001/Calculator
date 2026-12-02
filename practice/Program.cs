@@ -5,115 +5,54 @@ namespace practice
     {
         static void Main(String[] args)
         {
-            Random random = new Random();
-            bool playAgain = true;
-            String Player;
-            String Computer;
-            String Answer;
+            double num1 = 0;
+            double num2 = 0;
+            double result = 0;
 
-            while (playAgain)
+            Console.WriteLine("------------");
+            Console.WriteLine("Calculator Program");
+            Console.WriteLine("------------");
+
+            Console.WriteLine("enter number 1: ");
+            num1 = Convert.ToDouble(Console.ReadLine());
+
+            Console.WriteLine("enter number 2: ");
+            num1 = Convert.ToDouble(Console.ReadLine());
+
+            Console.WriteLine("Enter an option: ");
+            Console.WriteLine("\t+ : Add");
+            Console.WriteLine("\t- : Sub");
+            Console.WriteLine("\t* : Multiply");
+            Console.WriteLine("\t/ : Divide");
+
+            switch (Console.ReadLine())
             {
-                Player = "";
-                Computer = "";
-                Answer = "";
+                case "+":
+                    result = num1 + num2;
+                    Console.WriteLine($"Your result is : {num1} + {num2} =" + result);
+                    break;
+                case "-":
+                    result = num1 - num2;
+                    Console.WriteLine($"Your result is : {num1} - {num2} =" + result);
+                    break;
 
-                while (Player != "ROCK" && Player != "PAPER" && Player != "SCISSORS" )
-                {
-                    Console.WriteLine("Enter ROCK,PAPER,or scissors: ");
-                    Player = Console.ReadLine();
-                    Player = Player.ToUpper();
-                }
-                
-                switch(random.Next(1, 4))
-                {
-                    case 1:
-                        Computer = "ROCK";
-                        break;
-                    case 2:
-                        Computer = "PAPER";
-                        break;
-                    case 3:
-                        Computer = "SCISSORS";
-                        break;
+                case "*":
+                    result = num1 * num2;
+                    Console.WriteLine($"Your result is : {num1} * {num2} =" + result);
+                    break;
 
-                }
-                Console.WriteLine("Player: " + Player);
-                Console.WriteLine("Computer :" + Computer);
+                case "/":
+                    result = num1 / num2;
+                    Console.WriteLine($"Your result is : {num1} / {num2} =" + result);
+                    break;
+                default:
+                    Console.WriteLine("That was an invalid option");
+                    break;
 
-                switch(Player)
-                {
-                    case "ROCK":
-                        if (Computer == "ROCK")
-                        {
-                            Console.WriteLine("Its a Draw!");
-                        }
-                        else if(Computer=="PAPER")
-                        {
-                            Console.WriteLine("we loose");
-                        }
-                        else
-                        {
-                            Console.WriteLine("You Win");
-                        }
-                        break;
-
-                    case "PAPER":
-                        if (Computer == "ROCK")
-                        {
-                            Console.WriteLine("You Win!");
-                        }
-                        else if (Computer == "PAPER")
-                        {
-                            Console.WriteLine("Its Draw");
-                        }
-                        else
-                        {
-                            Console.WriteLine("You loose");
-                        }
-
-                        break;
-
-                    case "SCISSORS":
-                        if (Computer == "ROCK")
-                        {
-                            Console.WriteLine("You loose!");
-                        }
-                        else if (Computer == "PAPER")
-                        {
-                            Console.WriteLine("you win");
-                        }
-                        else
-                        {
-                            Console.WriteLine("Its a Draw");
-                        }
-                        break;
-
-                }
-
-                Console.Write("Would you like to play again (N/Y): ");
-                Answer = Console.ReadLine();
-                Answer = Answer.ToUpper();
-                {
-                    if (Answer == "Y")
-                    {
-                        playAgain = true;
-                    }
-                    else
-                    {
-                        playAgain = false;
-                    }
-                }
-                Console.WriteLine("thanks for playing ");
-                Console.ReadKey();
             }
 
-
-
         }
-
     }
-
-
 }
 
-   
+                
